@@ -1,6 +1,6 @@
-/*
+//*
 前台邏輯（index.html 專用）
-*/
+*//v2
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbvdFLfihjZYvWDr-2wuhfWUkaMBy07VyBGn8zsPS63DHdMRczWs2Rd720SETZhPjXym6w/exec';
 const DEFAULT_SETTINGS = {
     title: "寫給我的年末信箱",
