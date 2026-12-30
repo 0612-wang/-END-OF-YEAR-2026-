@@ -1,6 +1,7 @@
-/* =================================================================
-   前台邏輯 (index.html 專用)
-   ================================================================= */
+/*
+前台邏輯（index.html 專用）
+*/
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbvdFLfihjZYvWDr-2wuhfWUkaMBy07VyBGn8zsPS63DHdMRczWs2Rd720SETZhPjXym6w/exec';
 const DEFAULT_SETTINGS = {
     title: "寫給我的年末信箱",
     description: "去年也有玩 今年進階一下 嘻嘻",
@@ -51,37 +52,57 @@ anonymousToggle.addEventListener('change', (e) => {
     }
 });
 
-letterForm.addEventListener('submit', (e) => {
-    e.preventDefault();
+letterForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
 
-    const isAnon = anonymousToggle.checked;
-    const name = isAnon ? "匿名者" : senderNameInput.value.trim();
-    const content = document.getElementById('letter-content').value.trim();
-    
-    const answers = [];
-    document.querySelectorAll('.dynamic-answer').forEach(input => {
-        if (input.value.trim() !== '') {
-            answers.push({
-                question: input.dataset.question,
-                answer: input.value.trim()
-            });
-        }
+  const isAnon = anonymousToggle.checked;
+  const name = isAnon ? '匿名者' : senderNameInput.value.trim();
+  const content = document.getElementById('letter-content').value.trim();
+
+  const answers = [];
+  document.querySelectorAll('.dynamic-answer').forEach((input) => {
+    if (input.value.trim() !== '') {
+      answers.push({
+        question: input.dataset.question,
+        answer: input.value.trim()
+      });
+    }
+  });
+
+  const newLetter = {
+    id: Date.now(),
+    date: new Date().toLocaleString('zh-TW'),
+    name: name,
+    answers: answers,
+    content: content
+  };
+
+  letters.unshift(newLetter);
+  localStorage.setItem('siteLetters', JSON.stringify(letters));
+
+  const payload = {
+    isAnonymous: isAnon,
+    senderName: isAnon ? '' : name,
+    answersText: answers.map((item) => `${item.question}：${item.answer}`).join(' / '),
+    content: content,
+    source: window.location.hostname || 'local'
+  };
+
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
     });
+  } catch (err) {
+    console.error('送出到 Google 試算表失敗：', err);
+  }
 
-    const newLetter = {
-        id: Date.now(),
-        date: new Date().toLocaleString('zh-TW'),
-        name: name,
-        answers: answers,
-        content: content
-    };
-
-    letters.unshift(newLetter);
-    localStorage.setItem('siteLetters', JSON.stringify(letters));
-
-    letterForm.classList.add('hidden');
-    successMessage.classList.remove('hidden');
+  letterForm.reset();
+  if (successMessage) successMessage.classList.remove('hidden');
 });
+
 
 document.getElementById('write-another-btn').addEventListener('click', () => {
     letterForm.reset();
