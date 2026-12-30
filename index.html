@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 年末回顧＋信箱</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;500;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- 載入前台專屬 CSS -->
+    <link rel="stylesheet" href="frontend.css">
+</head>
+<body>
+    <!-- 背景動態粒子畫布 -->
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="container">
+        <!-- 前台：給朋友寫信的介面 -->
+        <main id="user-view" class="glass-card active">
+            <header class="header">
+                <p class="subtitle">⭑ END OF YEAR 2026 ⭑</p>
+                <h1 id="display-title">寫給我ㄉ年末信箱</h1>
+                <p id="display-desc" class="description"> 去年也有玩 今年進階一下 嘻嘻 </p>
+            </header>
+
+            <form id="letter-form">
+                <!-- 匿名切換 -->
+                <div class="form-group switch-group">
+                    <label class="switch">
+                        <input type="checkbox" id="anonymous-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                    <span id="anonymous-label">我想署名（偷心盜賊）</span>
+                </div>
+
+                <div class="form-group" id="name-group">
+                    <label for="sender-name">你的名字or暱稱</label>
+                    <input type="text" id="sender-name" placeholder="例如：XXX老婆、OOO媽咪 之類的ㄏㄏ" required>
+                </div>
+
+                <!-- 動態問題區塊 (由 JS 生成) -->
+                <div id="dynamic-questions-container"></div>
+
+                <!-- 自由寫信區塊 -->
+                <div class="form-group">
+                    <label for="letter-content">寫給我的一封信</label>
+                    <textarea id="letter-content" rows="5" placeholder="隨便說，寫願望也可以，先說我沒錢 ( '-'  ) " required></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">儲存並寄出信件</button>
+            </form>
+
+            <!-- 寄出成功提示 -->
+            <div id="success-message" class="hidden">
+                <div class="success-icon">✉</div>
+                <h2>已收到！</h2>
+                <p>謝謝你願意玩我的小網站嘻嘻，我們明年都會暴富的！！！
+                </p>
+                <button id="write-another-btn" class="btn-secondary">再寫一封</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="frontend.js"></script>
+</body>
+</html>
